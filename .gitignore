@@ -6,6 +6,8 @@
 /sata.img
 /build/
 /dist/
+/micropython/build-embed/
+/micropython/out/
 __pycache__/
 *.py[cod]
 /doom/doom1.wad
