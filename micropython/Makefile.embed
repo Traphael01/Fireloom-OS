@@ -1,0 +1,18 @@
+MICROPYTHON_TOP := ../micropython_src
+PACKAGE_DIR := out/embed
+FROZEN_MANIFEST := manifest.py
+MPY_TOOL_FLAGS += -mmpz-dig-size=32
+
+# Register the FireLoom framebuffer module while MicroPython collects qstrs.
+CFLAGS += -I../src/include -DHAVE_MICROPY=1
+SRC_QSTR := ../src/kernel/micropython_gui.c
+
+include $(MICROPYTHON_TOP)/ports/embed/embed.mk
+
+# The embedded port does not link its own binary, so ship frozen modules with
+# the generated source package for the kernel Makefile to compile and link.
+micropython-embed-package: $(BUILD)/frozen_content.c
+
+$(PACKAGE_DIR)/frozen_content.c: $(BUILD)/frozen_content.c
+	@mkdir -p $(dir $@)
+	$(CP) $< $@

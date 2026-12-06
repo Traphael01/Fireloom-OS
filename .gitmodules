@@ -1,0 +1,3 @@
+[submodule "micropython_src"]
+	path = micropython_src
+	url = https://github.com/micropython/micropython.git

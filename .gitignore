@@ -1,0 +1,11 @@
+/disk.img
+/disk.img.bak
+/data.img
+/data.img.bak
+/nvme.img
+/sata.img
+/build/
+/dist/
+__pycache__/
+*.py[cod]
+/doom/doom1.wad
