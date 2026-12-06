@@ -83,3 +83,6 @@ FireLoom è un progetto personale sperimentale. Le funzionalità hanno copertura
 Le sorgenti di MicroPython e le componenti di terze parti mantengono i rispettivi file di licenza, ad esempio `micropython_src/LICENSE`; consultali prima di ridistribuire il progetto o i binari.
 
 il sistema si avvia, funziona e si installa perfettamente su acer nitro 5 an515 58 (i9 12900h , 16gb ram) il supporto gpu è attualmente in sviluppo
+
+##ATENZIONE
+mouse potrebbe non funzionare in qemu, è consigliatissimo l'uso di virtualbox in modalita "sconosciuto 64bit"
