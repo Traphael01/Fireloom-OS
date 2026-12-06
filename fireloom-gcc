@@ -1,0 +1,18 @@
+#!/bin/bash
+# Wrapper gcc per CPython — usa x86_64-elf per tutto
+cat > /root/env/fireloom-gcc << 'GCCEOF'
+#!/bin/bash
+exec x86_64-elf-gcc \
+    -ffreestanding \
+    -msse2 -mfpmath=sse \
+    -I/root/env/src/intf/libc \
+    -I/root/env/src/intf/libc/sys \
+    -I/root/env/src/intf \
+    -DFIRELOOM_OS=1 \
+    -DPy_NO_ENABLE_SHARED \
+    -D_GNU_SOURCE \
+    -Wno-implicit-function-declaration \
+    -Wno-incompatible-pointer-types \
+    -Wno-int-conversion \
+    -Wno-unused-result \
+    "$@"

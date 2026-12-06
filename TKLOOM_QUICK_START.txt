@@ -1,0 +1,61 @@
+╔════════════════════════════════════════════════════════════════╗
+║  TkLoom - Tkinter for MicroPython - QUICK START               ║
+║  Part of FireLoom Kernel                                      ║
+╚════════════════════════════════════════════════════════════════╝
+
+🎨 WHAT IS TKLOOM?
+  TkLoom is a tkinter-compatible GUI framework for MicroPython.
+  Same syntax as tkinter, optimized for embedded systems!
+
+📍 FILES:
+  micropython/tkloom.py           - Main library (500+ lines)
+  micropython/tkloom_example.py   - Full example app
+  micropython/TKLOOM_DOCS.md      - Complete documentation
+
+🚀 QUICK EXAMPLE:
+
+  import tkloom
+  
+  # Create window
+  root = tkloom.Tk(width=800, height=600, title="My App")
+  
+  # Add widgets (IDENTICAL TO TKINTER!)
+  label = tkloom.Label(root, text="Hello!", fg="red")
+  label.pack()
+  
+  button = tkloom.Button(root, text="Click!", command=lambda: print("OK!"))
+  button.pack()
+  
+  # Run
+  root.mainloop()
+
+📦 SUPPORTED WIDGETS:
+  ✓ Label          - Static text
+  ✓ Button         - Clickable button with callback
+  ✓ Entry          - Single-line text input
+  ✓ Frame          - Container
+  ✓ Canvas         - Drawing surface
+  ✓ Text           - Multi-line editor
+  ✓ Listbox        - Selectable list
+  ✓ Checkbutton    - Checkbox
+  ✓ Radiobutton    - Radio button
+
+🎯 COLORS:
+  Named: 'red', 'green', 'blue', 'yellow', 'cyan', 'magenta',
+         'black', 'white', 'gray', 'orange', 'pink', etc.
+  Hex:   '#FF0000' (red), '#00FF00' (green), etc.
+
+📖 READ THE DOCS:
+  micropython/TKLOOM_DOCS.md - Full API reference
+
+✨ INTEGRATION:
+  Add to your kernel shell in main.c:
+    if (strcmp(command, "gui") == 0) {
+        python_run_file("/path/to/tkloom_app.py");
+    }
+
+═══════════════════════════════════════════════════════════════
+Version: 1.0
+Author: Claude
+Part of FireLoom Kernel Project
+═══════════════════════════════════════════════════════════════
